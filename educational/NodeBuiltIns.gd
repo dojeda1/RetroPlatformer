@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 
   _process_calls += 1
   if _process_calls == maximum_process_calls:
-    set_process(false)
+	set_process(false)
 
   ## Things you might do here:
   # 1. Monitor if something has happened that you need to react to immediately. Check in
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 
   _physics_process_calls += 1
   if _physics_process_calls == maximum_physics_process_calls:
-    set_physics_process(false)
+	set_physics_process(false)
 
   ## Things you might do here:
   # 1. Apply the results of player input.
@@ -61,9 +61,9 @@ func _input(input: InputEvent) -> void:
 
   if input.is_pressed() and input.is_action("quit"):
 
-    print(name, "- Quit input received, unloading the current scene.")
+	print(name, "- Quit input received, unloading the current scene.")
 
-    get_tree().unload_current_scene()
+	get_tree().unload_current_scene()
 
 
 func _exit_tree() -> void:
@@ -75,9 +75,9 @@ func _notification(what: int) -> void:
 
   if what == NOTIFICATION_PREDELETE:
 
-    print(name, "- I am being deleted. This is like my destructor.")
+	print(name, "- I am being deleted. This is like my destructor.")
 
-    # Member function calls result in an error here, but member variables can be referenced.
+	# Member function calls result in an error here, but member variables can be referenced.
 
   ## Huge number of things you could do in here. Check the NOTIFICATION_ constants under the node
   ## you are extending and its parent's to understand what's possible.

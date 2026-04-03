@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://pmab0wcgpgr0"]
+
+[ext_resource type="FontFile" uid="uid://bk67k1ce2mpqb" path="res://assets/TDD Pixel Mini Font.ttf" id="1_pquah"]
+[ext_resource type="Texture2D" uid="uid://msxbeymung40" path="res://assets/retro-button.png" id="2_tnytp"]
+[ext_resource type="Texture2D" uid="uid://b0ao6uvulflom" path="res://assets/retro-button-hover.png" id="3_gb046"]
+[ext_resource type="Script" uid="uid://bimhpdgwtjfxo" path="res://scripts/remap_button.gd" id="4_tnytp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e3hyu"]
+texture = ExtResource("2_tnytp")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q5onr"]
+texture = ExtResource("3_gb046")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="RemapButton" type="Button" unique_id=433240475]
+process_mode = 3
+theme_override_fonts/font = ExtResource("1_pquah")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxTexture_e3hyu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_q5onr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q5onr")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_q5onr")
+theme_override_styles/focus = SubResource("StyleBoxTexture_q5onr")
+text = "A"
+script = ExtResource("4_tnytp")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="toggled" from="." to="." method="_on_toggled"]

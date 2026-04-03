@@ -1,16 +1,25 @@
-[gd_scene load_steps=17 format=4 uid="uid://ch8huaegf3d35"]
+[gd_scene format=4 uid="uid://ch8huaegf3d35"]
 
 [ext_resource type="PackedScene" uid="uid://cme071nsjwfnq" path="res://scenes/player.tscn" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://ddxy8c0jb8afe" path="res://assets/retro-floor-tile.png" id="2_4wyf3"]
 [ext_resource type="Script" uid="uid://bt3gut416rs8j" path="res://scripts/victory_container.gd" id="3_4mrxx"]
 [ext_resource type="FontFile" uid="uid://bk67k1ce2mpqb" path="res://assets/TDD Pixel Mini Font.ttf" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://bd1ijow4ip7vh" path="res://scripts/pause_menu.gd" id="3_q5onr"]
 [ext_resource type="Script" uid="uid://cpcti18c1coih" path="res://scripts/coins_label.gd" id="4_k0juu"]
 [ext_resource type="Texture2D" uid="uid://msxbeymung40" path="res://assets/retro-button.png" id="4_w7kh3"]
 [ext_resource type="Script" uid="uid://curmrnr31we5u" path="res://scripts/death_box.gd" id="5_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://d4crgg40y28s5" path="res://scenes/coin.tscn" id="5_71j4m"]
 [ext_resource type="Texture2D" uid="uid://b0ao6uvulflom" path="res://assets/retro-button-hover.png" id="5_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://pmab0wcgpgr0" path="res://scenes/remap_button.tscn" id="5_jhx03"]
 [ext_resource type="PackedScene" uid="uid://brb1s5vvyne11" path="res://scenes/enemy.tscn" id="6_qfnet"]
 [ext_resource type="PackedScene" uid="uid://dxj5twj1hjhi8" path="res://scenes/door.tscn" id="8_7r4gi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jhx03"]
+texture = ExtResource("4_w7kh3")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e3hyu"]
 texture = ExtResource("4_w7kh3")
@@ -38,12 +47,12 @@ sources/0 = SubResource("TileSetAtlasSource_qx6fs")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w7kh3"]
 size = Vector2(10000, 32)
 
-[node name="World" type="Node2D"]
+[node name="World" type="Node2D" unique_id=809850671]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1771869120]
 process_mode = 3
 
-[node name="Control" type="Control" parent="CanvasLayer"]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1206952751]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,7 +60,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1548550554]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,7 +72,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="CoinsLabel" type="Label" parent="CanvasLayer/Control/MarginContainer" groups=["coins_label"]]
+[node name="CoinsLabel" type="Label" parent="CanvasLayer/Control/MarginContainer" unique_id=1947764016 groups=["coins_label"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -72,7 +81,97 @@ theme_override_font_sizes/font_size = 64
 text = "Coins: 0"
 script = ExtResource("4_k0juu")
 
-[node name="VictoryContainer" type="CenterContainer" parent="CanvasLayer/Control" groups=["victory_container"]]
+[node name="PauseMenu" type="MarginContainer" parent="CanvasLayer/Control" unique_id=2042147775]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("3_q5onr")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/PauseMenu" unique_id=326583288]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jhx03")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/PauseMenu/Panel" unique_id=1889246226]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer" unique_id=1899762633]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4wyf3")
+theme_override_font_sizes/font_size = 64
+text = "Remap Controls"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer" unique_id=1287869372]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer" unique_id=567637044]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=775568483]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=567139781]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4wyf3")
+theme_override_font_sizes/font_size = 64
+text = "Jump:"
+horizontal_alignment = 1
+
+[node name="RemapButtonJump" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=433240475 instance=ExtResource("5_jhx03")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "jump"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1109274533]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1806468137]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4wyf3")
+theme_override_font_sizes/font_size = 64
+text = "Left:"
+horizontal_alignment = 1
+
+[node name="RemapButton" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=793504926 instance=ExtResource("5_jhx03")]
+layout_mode = 2
+action = "left"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1226677527]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1426887282]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4wyf3")
+theme_override_font_sizes/font_size = 64
+text = "Right:"
+horizontal_alignment = 1
+
+[node name="RemapButton" parent="CanvasLayer/Control/PauseMenu/Panel/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=973262826 instance=ExtResource("5_jhx03")]
+layout_mode = 2
+action = "right"
+
+[node name="VictoryContainer" type="CenterContainer" parent="CanvasLayer/Control" unique_id=585383767 groups=["victory_container"]]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,21 +180,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_4mrxx")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VictoryContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VictoryContainer" unique_id=960127532]
 layout_mode = 2
 theme_override_constants/margin_bottom = 256
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VictoryContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VictoryContainer/MarginContainer" unique_id=862606833]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VictoryContainer/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="CanvasLayer/Control/VictoryContainer/MarginContainer/VBoxContainer" unique_id=1129798366]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_4wyf3")
 theme_override_font_sizes/font_size = 64
 text = "You Win!"
 horizontal_alignment = 1
 
-[node name="PlayAgainButton" type="Button" parent="CanvasLayer/Control/VictoryContainer/MarginContainer/VBoxContainer"]
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/Control/VictoryContainer/MarginContainer/VBoxContainer" unique_id=2680632]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_4wyf3")
 theme_override_font_sizes/font_size = 64
@@ -106,61 +205,61 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_q5onr")
 theme_override_styles/focus = SubResource("StyleBoxTexture_q5onr")
 text = "Replay"
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=885210515]
 tile_map_data = PackedByteArray("AAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAALAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAANAPz/AAAAAAAAAAAOAPz/AAAAAAAAAAAPAPz/AAAAAAAAAAAQAPz/AAAAAAAAAAATAPz/AAAAAAAAAAAUAPz/AAAAAAAAAAAVAPz/AAAAAAAAAAAWAPz/AAAAAAAAAAAXAPz/AAAAAAAAAAAYAPz/AAAAAAAAAAASAPz/AAAAAAAAAAARAPz/AAAAAAAAAAAhAPz/AAAAAAAAAAAiAPz/AAAAAAAAAAAjAPz/AAAAAAAAAAAkAPz/AAAAAAAAAAAlAPz/AAAAAAAAAAAbAP//AAAAAAAAAAAcAP//AAAAAAAAAAAdAP//AAAAAAAAAAAeAP//AAAAAAAAAAAfAP//AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_63vpf")
 metadata/_edit_lock_ = true
 
-[node name="DeathBox" type="Area2D" parent="."]
+[node name="DeathBox" type="Area2D" parent="." unique_id=1443479389]
 position = Vector2(0, 400)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("5_7r4gi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathBox" unique_id=1768861259]
 shape = SubResource("RectangleShape2D_w7kh3")
 metadata/_edit_lock_ = true
 
-[node name="Door" parent="." instance=ExtResource("8_7r4gi")]
+[node name="Door" parent="." unique_id=1046788118 instance=ExtResource("8_7r4gi")]
 position = Vector2(568, -72)
 
-[node name="Player" parent="." instance=ExtResource("1_rwgxs")]
+[node name="Player" parent="." unique_id=324689430 instance=ExtResource("1_rwgxs")]
 
-[node name="Coin" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin" parent="." unique_id=1604458902 instance=ExtResource("5_71j4m")]
 position = Vector2(24, 8)
 
-[node name="Coin2" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin2" parent="." unique_id=842451667 instance=ExtResource("5_71j4m")]
 position = Vector2(80, -24)
 
-[node name="Coin3" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin3" parent="." unique_id=394110836 instance=ExtResource("5_71j4m")]
 position = Vector2(104, -48)
 
-[node name="Coin4" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin4" parent="." unique_id=244569437 instance=ExtResource("5_71j4m")]
 position = Vector2(128, -24)
 
-[node name="Coin5" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin5" parent="." unique_id=821611565 instance=ExtResource("5_71j4m")]
 position = Vector2(264, -96)
 
-[node name="Coin6" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin6" parent="." unique_id=1450366511 instance=ExtResource("5_71j4m")]
 position = Vector2(296, -96)
 
-[node name="Coin7" parent="." instance=ExtResource("5_71j4m")]
+[node name="Coin7" parent="." unique_id=2023752094 instance=ExtResource("5_71j4m")]
 position = Vector2(328, -96)
 
-[node name="Enemy" parent="." instance=ExtResource("6_qfnet")]
+[node name="Enemy" parent="." unique_id=2063395298 instance=ExtResource("6_qfnet")]
 position = Vector2(456, -24)
 speed = 64.0
 
-[node name="Enemy3" parent="." instance=ExtResource("6_qfnet")]
+[node name="Enemy3" parent="." unique_id=713683147 instance=ExtResource("6_qfnet")]
 position = Vector2(192, -72)
 
-[node name="Enemy4" parent="." instance=ExtResource("6_qfnet")]
+[node name="Enemy4" parent="." unique_id=964554138 instance=ExtResource("6_qfnet")]
 position = Vector2(376, -72)
 
-[node name="Enemy5" parent="." instance=ExtResource("6_qfnet")]
+[node name="Enemy5" parent="." unique_id=1050935167 instance=ExtResource("6_qfnet")]
 position = Vector2(288, -72)
 
-[node name="Enemy2" parent="." instance=ExtResource("6_qfnet")]
+[node name="Enemy2" parent="." unique_id=146615606 instance=ExtResource("6_qfnet")]
 position = Vector2(104, -24)
 
 [connection signal="pressed" from="CanvasLayer/Control/VictoryContainer/MarginContainer/VBoxContainer/PlayAgainButton" to="CanvasLayer/Control/VictoryContainer" method="_on_play_again_button_pressed"]

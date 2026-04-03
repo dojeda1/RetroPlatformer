@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cme071nsjwfnq"]
+[gd_scene format=3 uid="uid://cme071nsjwfnq"]
 
 [ext_resource type="Script" uid="uid://bvx3vrokgktvn" path="res://scripts/player.gd" id="1_3mip4"]
 [ext_resource type="Texture2D" uid="uid://c60c4rnqtivfa" path="res://assets/retro-player.png" id="1_674bt"]
@@ -188,41 +188,39 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
 size = Vector2(4, 2)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1791320207]
 collision_layer = 2
 script = ExtResource("1_3mip4")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=534667808]
 texture = ExtResource("1_674bt")
 offset = Vector2(0.5, -5)
 hframes = 6
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2074037093]
 shape = SubResource("CapsuleShape2D_fj7yv")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_rug40")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1129681871]
+libraries/ = SubResource("AnimationLibrary_rug40")
+autoplay = &"idle"
 
-[node name="StarParticles" parent="." instance=ExtResource("3_qlg0r")]
+[node name="StarParticles" parent="." unique_id=945750647 instance=ExtResource("3_qlg0r")]
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1229176437]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1458885380]
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_qlg0r")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=286540360]
 zoom = Vector2(4, 4)
 
-[node name="JumpSFX" type="AudioStreamPlayer2D" parent="."]
+[node name="JumpSFX" type="AudioStreamPlayer2D" parent="." unique_id=412666285]
 stream = ExtResource("3_qhqgy")
 
-[node name="DieSFX" type="AudioStreamPlayer2D" parent="."]
+[node name="DieSFX" type="AudioStreamPlayer2D" parent="." unique_id=1753701457]
 stream = ExtResource("5_tuyoq")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

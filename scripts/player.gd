@@ -16,11 +16,11 @@ func _process(delta: float) -> void:
 		velocity.y += gravity * delta
 
 		# Handle jump input
-		if Input.is_action_just_pressed("ui_up") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and is_on_floor():
 			jump()
 
 		# Handle horizontal movement
-		var direction = Input.get_axis("ui_left", "ui_right")
+		var direction = Input.get_axis("left", "right")
 		if direction:
 			velocity.x = direction * speed
 		else:
